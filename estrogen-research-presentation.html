@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Small Molecule Conjugates with Selective ERβ Agonism</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#4f46e5',
+                        'secondary': '#7c3aed',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .tab-button.active {
+            background-color: rgb(239 68 68);
+            color: white;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        .badge:hover {
+            transform: scale(1.05);
+        }
+        .card-gradient-1 {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+        }
+        .card-gradient-2 {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+        }
+        .card-gradient-3 {
+            background: linear-gradient(135deg, #d299c2 0%, #fef9d7 100%);
+        }
+        .card-gradient-4 {
+            background: linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%);
+        }
+        .card-gradient-5 {
+            background: linear-gradient(135deg, #fddb92 0%, #d1fdff 100%);
+        }
+        .card-gradient-6 {
+            background: linear-gradient(135deg, #9890e3 0%, #b1f4cf 100%);
+        }
+        .scroll-indicator {
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-50 to-blue-50 min-h-screen">
+    <!-- Header -->
+    <header class="text-center py-8 px-4">
+        <div class="max-w-6xl mx-auto">
+            <h1 class="text-4xl md:text-5xl font-bold text-slate-800 mb-3 fade-in">
+                Small Molecule Conjugates with Selective ERβ Agonism
+            </h1>
+            <p class="text-xl text-slate-600 mb-4 fade-in">
+                Anti-aging Benefits in Metabolism and Skin Recovery
+            </p>
+            <div class="flex justify-center gap-2 flex-wrap fade-in">
+                <span class="badge bg-purple-100 text-purple-800 hover:bg-purple-200">
+                    Pharmacology
+                </span>
+                <span class="badge bg-blue-100 text-blue-800 hover:bg-blue-200">
+                    Drug Development
+                </span>
+                <span class="badge bg-green-100 text-green-800 hover:bg-green-200">
+                    Anti-Aging Research
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 pb-12">
+        <!-- Tab Navigation -->
+        <div class="bg-white shadow-md rounded-lg mb-6 overflow-hidden">
+            <div class="flex flex-wrap">
+                <button class="tab-button active flex-1 py-3 px-2 text-center font-medium transition-all duration-300 hover:bg-red-100" onclick="showTab('problem')">
+                    Problem
+                </button>
+                <button class="tab-button flex-1 py-3 px-2 text-center font-medium transition-all duration-300 hover:bg-blue-100" onclick="showTab('solution')">
+                    Solution
+                </button>
+                <button class="tab-button flex-1 py-3 px-2 text-center font-medium transition-all duration-300 hover:bg-green-100" onclick="showTab('validation')">
+                    Validation
+                </button>
+                <button class="tab-button flex-1 py-3 px-2 text-center font-medium transition-all duration-300 hover:bg-purple-100" onclick="showTab('metabolism')">
+                    Metabolism
+                </button>
+                <button class="tab-button flex-1 py-3 px-2 text-center font-medium transition-all duration-300 hover:bg-yellow-100" onclick="showTab('skin')">
+                    Skin
+                </button>
+                <button class="tab-button flex-1 py-3 px-2 text-center font-medium transition-all duration-300 hover:bg-indigo-100" onclick="showTab('conclusion')">
+                    Conclusion
+                </button>
+            </div>
+        </div>
+
+        <!-- Tab Content -->
+        <div id="problem" class="tab-content active fade-in">
+            <div class="bg-white shadow-lg rounded-lg border-red-200 overflow-hidden card-hover">
+                <div class="bg-red-50 p-6 border-b border-red-200">
+                    <h2 class="text-2xl font-bold text-red-700 flex items-center gap-2">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                        </svg>
+                        The Core Problem (Rationale)
+                    </h2>
+                </div>
+                <div class="p-6 space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-green-50 p-4 rounded-lg border border-green-200 card-hover">
+                            <h3 class="text-lg font-semibold text-green-800 mb-3 flex items-center gap-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                The Good
+                            </h3>
+                            <p class="text-slate-700 mb-3">
+                                Estrogen is vital for metabolism and skin health:
+                            </p>
+                            <ul class="space-y-2 text-slate-700">
+                                <li class="flex items-start gap-2">
+                                    <svg class="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                    </svg>
+                                    <span>Preventing obesity/diabetes</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <svg class="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                    </svg>
+                                    <span>Preventing wrinkles/thinning skin</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-red-50 p-4 rounded-lg border border-red-200 card-hover">
+                            <h3 class="text-lg font-semibold text-red-800 mb-3 flex items-center gap-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                                </svg>
+                                The Bad
+                            </h3>
+                            <p class="text-slate-700 mb-3">
+                                Estrogen activates two receptors:
+                            </p>
+                            <ul class="space-y-2 text-slate-700">
+                                <li class="flex items-start gap-2">
+                                    <svg class="w-4 h-4 text-red-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                    </svg>
+                                    <span><strong>ERα (Alpha):</strong> Linked to breast and uterine cancers</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <svg class="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                    </svg>
+                                    <span><strong>ERβ (Beta):</strong> Safe/beneficial for metabolism and skin</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-amber-50 p-4 rounded-lg border border-amber-200 card-hover">
+                        <h3 class="text-lg font-semibold text-amber-800 mb-3 flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                            The Challenge
+                        </h3>
+                        <p class="text-slate-700">
+                            We have drugs that target only ERβ (like Genistein and GTx878), but they have poor physical properties (low absorption, poor stability) when applied to skin or taken orally.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="solution" class="tab-content fade-in">
+            <div class="bg-white shadow-lg rounded-lg border-blue-200 overflow-hidden card-hover">
+                <div class="bg-blue-50 p-6 border-b border-blue-200">
+                    <h2 class="text-2xl font-bold text-blue-700 flex items-center gap-2">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                        </svg>
+                        The Solution: Small Molecule Conjugates
+                    </h2>
+                </div>
+                <div class="p-6 space-y-6">
+                    <div class="bg-blue-50 p-4 rounded-lg border border-blue-200 card-hover">
+                        <h3 class="text-lg font-semibold text-blue-800 mb-3">Prodrug Approach</h3>
+                        <p class="text-slate-700 mb-3">
+                            The researchers used a "Prodrug" approach. They chemically linked the ERβ agonists to other beneficial molecules using an ester linkage.
+                        </p>
+                        <p class="text-slate-700">
+                            <strong>Why an ester link?</strong> It improves absorption. Once inside the body/skin, enzymes (esterases) break the link, releasing the active drug exactly where it is needed.
+                        </p>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <h3 class="text-xl font-semibold text-slate-800">The 3 New Compounds Synthesized:</h3>
+                        
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="bg-gradient-to-br from-purple-50 to-purple-100 border-purple-200 rounded-lg p-4 card-hover">
+                                <h4 class="text-purple-800 text-lg font-semibold mb-2">VB-165</h4>
+                                <p class="text-slate-700">
+                                    A conjugate of GTx878 (synthetic agonist) + Tranexamic Acid (TXA - used for skin brightening/bleeding control).
+                                </p>
+                            </div>
+                            
+                            <div class="bg-gradient-to-br from-blue-50 to-blue-100 border-blue-200 rounded-lg p-4 card-hover">
+                                <h4 class="text-blue-800 text-lg font-semibold mb-2">JW-127</h4>
+                                <p class="text-slate-700">
+                                    A conjugate of Genistein (natural soy agonist) + Tranexamic Acid.
+                                </p>
+                            </div>
+                            
+                            <div class="bg-gradient-to-br from-green-50 to-green-100 border-green-200 rounded-lg p-4 card-hover">
+                                <h4 class="text-green-800 text-lg font-semibold mb-2">JW-191</h4>
+                                <p class="text-slate-700">
+                                    A conjugate of Genistein + Alpha-Lipoic Acid (ALA - a strong antioxidant).
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="validation" class="tab-content fade-in">
+            <div class="bg-white shadow-lg rounded-lg border-green-200 overflow-hidden card-hover">
+                <div class="bg-green-50 p-6 border-b border-green-200">
+                    <h2 class="text-2xl font-bold text-green-700 flex items-center gap-2">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                        </svg>
+                        In Vitro Validation (Cell Studies)
+                    </h2>
+                </div>
+                <div class="p-6 space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-green-50 p-4 rounded-lg border border-green-200 card-hover">
+                            <h3 class="text-lg font-semibold text-green-800 mb-3">Selectivity Test</h3>
+                            <p class="text-slate-700 mb-3">
+                                They tested the compounds on HEK-293 cells.
+                            </p>
+                            <div class="bg-white p-3 rounded border border-green-300">
+                                <p class="text-slate-700">
+                                    <strong>Result:</strong> The compounds strongly activated ERβ but did not activate ERα. This confirms they should be safe from cancer risks associated with ERα.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-blue-50 p-4 rounded-lg border border-blue-200 card-hover">
+                            <h3 class="text-lg font-semibold text-blue-800 mb-3">Potency</h3>
+                            <div class="bg-white p-3 rounded border border-blue-300">
+                                <p class="text-slate-700">
+                                    <strong>Key Finding:</strong> JW-127 was actually 2.5 times more active than natural Estradiol (E2) in activating ERβ.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-amber-50 p-4 rounded-lg border border-amber-200 card-hover">
+                        <h3 class="text-lg font-semibold text-amber-800 mb-3">Safety Profile</h3>
+                        <p class="text-slate-700">
+                            The high selectivity for ERβ over ERα suggests these compounds could provide the benefits of estrogen without the cancer risks associated with traditional estrogen therapy.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="metabolism" class="tab-content fade-in">
+            <div class="bg-white shadow-lg rounded-lg border-purple-200 overflow-hidden card-hover">
+                <div class="bg-purple-50 p-6 border-b border-purple-200">
+                    <h2 class="text-2xl font-bold text-purple-700 flex items-center gap-2">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                        In Vivo Results: Metabolic Anti-Aging (The VB-165 Study)
+                    </h2>
+                </div>
+                <div class="p-6 space-y-6">
+                    <div class="bg-purple-50 p-4 rounded-lg border border-purple-200 card-hover">
+                        <h3 class="text-lg font-semibold text-purple-800 mb-3">Study Design</h3>
+                        <p class="text-slate-700">
+                            They treated aged mice (24 months old, equivalent to elderly humans) with VB-165 for 6 weeks.
+                        </p>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-blue-50 p-4 rounded-lg border border-blue-200 card-hover">
+                            <h3 class="text-lg font-semibold text-blue-800 mb-3 flex items-center gap-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                                </svg>
+                                Body Weight & Fat
+                            </h3>
+                            <p class="text-slate-700">
+                                The mice lost fat mass (visceral and subcutaneous) without losing lean muscle.
+                            </p>
+                        </div>
+                        
+                        <div class="bg-green-50 p-4 rounded-lg border border-green-200 card-hover">
+                            <h3 class="text-lg font-semibold text-green-800 mb-3 flex items-center gap-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                </svg>
+                                Insulin Sensitivity
+                            </h3>
+                            <p class="text-slate-700">
+                                The treated mice processed glucose much better (reversed age-related insulin resistance).
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <h3 class="text-xl font-semibold text-slate-800">Additional Benefits:</h3>
+                        
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="bg-gradient-to-br from-amber-50 to-amber-100 border-amber-200 rounded-lg p-4 card-hover">
+                                <h4 class="text-amber-800 text-lg font-semibold mb-2">Lipid Profile</h4>
+                                <p class="text-slate-700">
+                                    Serum triglycerides dropped by ~40%.
+                                </p>
+                            </div>
+                            
+                            <div class="bg-gradient-to-br from-red-50 to-red-100 border-red-200 rounded-lg p-4 card-hover">
+                                <h4 class="text-red-800 text-lg font-semibold mb-2">Adipose Tissue Health</h4>
+                                <ul class="text-slate-700 space-y-1">
+                                    <li>• Reduced inflammation (fewer macrophages in fat)</li>
+                                    <li>• "Browning" of white fat (increased UCP1 protein)</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-gradient-to-br from-blue-50 to-blue-100 border-blue-200 rounded-lg p-4 card-hover">
+                            <h4 class="text-blue-800 text-lg font-semibold mb-2">Muscle Health</h4>
+                            <p class="text-slate-700">
+                                Improved mitochondrial function and glucose uptake in skeletal muscle.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="skin" class="tab-content fade-in">
+            <div class="bg-white shadow-lg rounded-lg border-yellow-200 overflow-hidden card-hover">
+                <div class="bg-yellow-50 p-6 border-b border-yellow-200">
+                    <h2 class="text-2xl font-bold text-yellow-700 flex items-center gap-2">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
+                        </svg>
+                        In Vivo Results: Skin Recovery
+                    </h2>
+                </div>
+                <div class="p-6 space-y-6">
+                    <div class="bg-yellow-50 p-4 rounded-lg border border-yellow-200 card-hover">
+                        <h3 class="text-lg font-semibold text-yellow-800 mb-3">Testing Models</h3>
+                        <p class="text-slate-700">
+                            They tested the conjugates on three different skin models: Aging skin, Excision (cuts), and Frostbite.
+                        </p>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-pink-50 p-4 rounded-lg border border-pink-200 card-hover">
+                            <h3 class="text-lg font-semibold text-pink-800 mb-3">Aging Skin</h3>
+                            <p class="text-slate-700">
+                                Treatment increased the proliferation of basal skin cells (stem cells) and increased epidermal thickness (reversing thinning skin).
+                            </p>
+                        </div>
+                        
+                        <div class="bg-purple-50 p-4 rounded-lg border border-purple-200 card-hover">
+                            <h3 class="text-lg font-semibold text-purple-800 mb-3">Wound Healing</h3>
+                            <p class="text-slate-700 mb-3">
+                                Compounds JW-127 and JW-191 were applied topically.
+                            </p>
+                            <div class="bg-white p-3 rounded border border-purple-300">
+                                <p class="text-slate-700">
+                                    <strong>Result:</strong> Significantly faster wound closure compared to the vehicle (control).
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <h3 class="text-xl font-semibold text-slate-800">Mechanism of Action:</h3>
+                        
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="bg-gradient-to-br from-blue-50 to-blue-100 border-blue-200 rounded-lg p-4 card-hover">
+                                <h4 class="text-blue-800 text-lg font-semibold mb-2">Cell Proliferation</h4>
+                                <p class="text-slate-700">
+                                    Increased expression of Ki67 (a marker of cell proliferation) in the basal layer of the skin.
+                                </p>
+                            </div>
+                            
+                            <div class="bg-gradient-to-br from-green-50 to-green-100 border-green-200 rounded-lg p-4 card-hover">
+                                <h4 class="text-green-800 text-lg font-semibold mb-2">Gene Silencing Proof</h4>
+                                <p class="text-slate-700">
+                                    When they blocked the ERβ gene (using shRNA), the healing effects disappeared, proving the drug works specifically through the ERβ receptor.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="conclusion" class="tab-content fade-in">
+            <div class="bg-white shadow-lg rounded-lg border-indigo-200 overflow-hidden card-hover">
+                <div class="bg-indigo-50 p-6 border-b border-indigo-200">
+                    <h2 class="text-2xl font-bold text-indigo-700 flex items-center gap-2">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        Conclusion
+                    </h2>
+                </div>
+                <div class="p-6 space-y-6">
+                    <div class="bg-indigo-50 p-4 rounded-lg border border-indigo-200 card-hover">
+                        <h3 class="text-lg font-semibold text-indigo-800 mb-3">Key Findings</h3>
+                        <p class="text-slate-700 mb-3">
+                            The study concludes that these specific ERβ-selective conjugates act as dual-function anti-aging agents. They improve systemic metabolism (fighting obesity/diabetes) and regenerate skin (healing wounds/thickening skin) without the safety concerns of traditional estrogen therapy.
+                        </p>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-blue-50 p-4 rounded-lg border border-blue-200 card-hover">
+                            <h3 class="text-lg font-semibold text-blue-800 mb-3">Benefits</h3>
+                            <ul class="space-y-2 text-slate-700">
+                                <li class="flex items-start gap-2">
+                                    <svg class="w-4 h-4 text-blue-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    <span>Selective ERβ activation</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <svg class="w-4 h-4 text-blue-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    <span>Improved metabolic health</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <svg class="w-4 h-4 text-blue-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    <span>Enhanced skin regeneration</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <svg class="w-4 h-4 text-blue-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    <span>Improved bioavailability</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-green-50 p-4 rounded-lg border border-green-200 card-hover">
+                            <h3 class="text-lg font-semibold text-green-800 mb-3">Safety Advantages</h3>
+                            <ul class="space-y-2 text-slate-700">
+                                <li class="flex items-start gap-2">
+                                    <svg class="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    <span>No ERα activation</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <svg class="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    <span>Reduced cancer risk</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <svg class="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    <span>Targeted drug delivery</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-purple-50 p-4 rounded-lg border border-purple-200 card-hover">
+                        <h3 class="text-lg font-semibold text-purple-800 mb-3">Future Applications</h3>
+                        <p class="text-slate-700">
+                            These conjugates could become future drugs for treating Type 2 Diabetes, Obesity, and Skin Aging/Wounds, providing a safer alternative to traditional estrogen replacement therapy.
+                        </p>
+                    </div>
+                    
+                    <div class="bg-amber-50 p-4 rounded-lg border border-amber-200 card-hover">
+                        <h3 class="text-lg font-semibold text-amber-800 mb-3">Key M.Pharm Terms</h3>
+                        <div class="grid md:grid-cols-2 gap-4 text-slate-700">
+                            <div>
+                                <p><strong>Agonist:</strong> A substance that initiates a physiological response when binding to a receptor.</p>
+                            </div>
+                            <div>
+                                <p><strong>Conjugate/Prodrug:</strong> Using a chemical linker to improve drug properties, which is cleaved in the body.</p>
+                            </div>
+                            <div>
+                                <p><strong>Bioavailability:</strong> The extent to which the drug becomes available to the target tissue.</p>
+                            </div>
+                            <div>
+                                <p><strong>Histology:</strong> Microscopic study of tissues.</p>
+                            </div>
+                            <div>
+                                <p><strong>Upregulation/Downregulation:</strong> Increase or decrease in cellular components.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-800 text-white py-8 px-4 mt-12">
+        <div class="max-w-6xl mx-auto text-center">
+            <p class="mb-2">Research Presentation on Small Molecule Conjugates with Selective ERβ Agonism</p>
+            <p class="text-slate-400 text-sm">Anti-aging Benefits in Metabolism and Skin Recovery</p>
+        </div>
+    </footer>
+
+    <script>
+        function showTab(tabId) {
+            // Hide all tab contents
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Remove active class from all tab buttons
+            const tabButtons = document.querySelectorAll('.tab-button');
+            tabButtons.forEach(button => {
+                button.classList.remove('active');
+            });
+            
+            // Show the selected tab content
+            document.getElementById(tabId).classList.add('active');
+            
+            // Add active class to the clicked button
+            event.target.classList.add('active');
+        }
+        
+        // Add smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
